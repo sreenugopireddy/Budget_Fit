@@ -1,0 +1,35 @@
+# Python
+backend/__pycache__/
+backend/*.pyc
+backend/.env
+backend/venv/
+backend/data/faiss_index/
+*.pyc
+__pycache__/
+*.pyo
+
+# Node
+frontend/web/node_modules/
+frontend/web/dist/
+frontend/web/dist-ssr/
+frontend/web/*.local
+
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+
+# OS
+.DS_Store
+Thumbs.db
+*.swp
+
+# Logs
+*.log
+logs/
+
+# IDE
+.vscode/
+.idea/
+*.suo
+*.ntvs*

@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BudgetFit | AI Fitness & Nutrition Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#CCFF00', // Electric Lime
+                        secondary: '#4F46E5', // Deep Indigo
+                        background: '#0A0A0A',
+                        surface: '#1C1C1E',
+                        accent: '#22C55E',
+                        danger: '#FF453A',
+                        slate: '#8E8E93'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Outfit', 'sans-serif'],
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0A0A0A;
+            color: #FFFFFF;
+        }
+        .glass-card {
+            background: rgba(28, 28, 30, 0.7);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .lime-glow {
+            box-shadow: 0 0 20px rgba(204, 255, 0, 0.2);
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .mobile-frame {
+            position: relative;
+            width: 280px;
+            height: 560px;
+            border: 8px solid #2D2D30;
+            border-radius: 36px;
+            overflow: hidden;
+            background: #0A0A0A;
+            margin: 0 auto;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+        .mobile-screen {
+            width: 100%;
+            height: 100%;
+            overflow-y: auto;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            font-size: 0.75rem;
+        }
+        /* Custom scrollbar for desktop preview */
+        .mobile-screen::-webkit-scrollbar {
+            width: 3px;
+        }
+        .mobile-screen::-webkit-scrollbar-thumb {
+            background: rgba(204, 255, 0, 0.3);
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-50 glass-card border-b border-white/5 px-6 py-4">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-primary rounded-xl flex items-center justify-center rotate-3">
+                    <span class="text-black font-black text-xl italic">B</span>
+                </div>
+                <div>
+                    <h1 class="font-display font-extrabold text-xl tracking-tight leading-none">BudgetFit <span class="text-primary">UI</span></h1>
+                    <p class="text-[10px] text-slate uppercase tracking-widest font-bold">AI Fitness & Nutrition Platform</p>
+                </div>
+            </div>
+            <nav class="flex gap-4 md:gap-8 text-xs font-semibold uppercase tracking-wider text-slate">
+                <a href="#overview" class="hover:text-primary transition-colors">Overview</a>
+                <a href="#system" class="hover:text-primary transition-colors">System</a>
+                <a href="#screens" class="hover:text-primary transition-colors">Screens</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-6 py-12">
+        
+        <!-- Section 1: Overview -->
+        <section id="overview" class="mb-24">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <span class="inline-block px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-bold mb-4 uppercase tracking-widest">Premium SaaS Design</span>
+                    <h2 class="font-display text-5xl md:text-6xl font-black mb-6 leading-tight">Next-Gen Fitness, <br/><span class="text-primary italic">AI Powered.</span></h2>
+                    <p class="text-slate text-lg leading-relaxed mb-8 max-w-lg">
+                        BudgetFit is a high-performance AI SaaS platform designed for athletes who demand clarity. Featuring real-time coaching, dynamic nutrition tracking, and a social marketplace—all wrapped in a sleek, dark-mode mobile experience.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <div class="flex items-center gap-2 bg-surface p-4 rounded-2xl border border-white/5">
+                            <div class="w-2 h-2 rounded-full bg-primary"></div>
+                            <span class="text-sm font-medium">14 Premium Screens</span>
+                        </div>
+                        <div class="flex items-center gap-2 bg-surface p-4 rounded-2xl border border-white/5">
+                            <div class="w-2 h-2 rounded-full bg-secondary"></div>
+                            <span class="text-sm font-medium">Dark-Mode Logic</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative flex justify-center">
+                    <div class="absolute inset-0 bg-primary/10 blur-[100px] rounded-full"></div>
+                    <div class="relative z-10 glass-card p-2 rounded-[44px] rotate-2 animate-float">
+                         <!-- Simplified Dashboard Preview -->
+                         <div class="mobile-frame !m-0 !w-[280px]">
+                            <div class="mobile-screen bg-[#0A0A0A] p-4">
+                                <div class="flex justify-between items-center mb-6">
+                                    <div class="w-8 h-8 rounded-full bg-zinc-800 border border-zinc-700"></div>
+                                    <div class="w-6 h-6 rounded-full bg-zinc-800 border border-zinc-700"></div>
+                                </div>
+                                <h3 class="text-sm font-bold text-white mb-2">Good morning, Champ!</h3>
+                                <div class="flex justify-center my-8">
+                                    <div class="w-32 h-32 rounded-full border-4 border-primary/20 flex items-center justify-center relative">
+                                        <div class="absolute inset-0 border-4 border-primary rounded-full border-t-transparent -rotate-45"></div>
+                                        <div class="text-center">
+                                            <p class="text-xl font-bold">1,840</p>
+                                            <p class="text-[8px] text-slate">KCAL LEFT</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-2 gap-2 mb-4">
+                                    <div class="bg-surface p-3 rounded-xl border border-white/5">
+                                        <p class="text-[8px] text-slate mb-1">STEPS</p>
+                                        <p class="text-xs font-bold">8,432</p>
+                                    </div>
+                                    <div class="bg-surface p-3 rounded-xl border border-white/5">
+                                        <p class="text-[8px] text-slate mb-1">PROTEIN</p>
+                                        <p class="text-xs font-bold">142g</p>
+                                    </div>
+                                </div>
+                                <div class="mt-auto bg-primary text-black font-bold text-center py-3 rounded-xl">
+                                    START WORKOUT
+                                </div>
+                            </div>
+                         </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Design System -->
+        <section id="system" class="mb-24 scroll-mt-24">
+            <h3 class="font-display text-3xl font-bold mb-12 flex items-center gap-4">
+                <span class="w-8 h-[2px] bg-primary"></span> Design System
+            </h3>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="glass-card p-8 rounded-3xl">
+                    <h4 class="text-sm text-slate font-bold uppercase tracking-widest mb-6">Colors</h4>
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-mono">#CCFF00</span>
+                            <div class="w-12 h-6 rounded bg-primary"></div>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-mono">#4F46E5</span>
+                            <div class="w-12 h-6 rounded bg-secondary"></div>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-mono">#0A0A0A</span>
+                            <div class="w-12 h-6 rounded bg-background border border-white/20"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="glass-card p-8 rounded-3xl">
+                    <h4 class="text-sm text-slate font-bold uppercase tracking-widest mb-6">Typography</h4>
+                    <div class="space-y-4">
+                        <p class="font-display font-extrabold text-2xl leading-none">Outfit Bold</p>
+                        <p class="font-sans font-medium text-lg leading-none">Inter Medium</p>
+                        <p class="font-sans text-xs text-slate uppercase tracking-widest">Navigation Labels</p>
+                    </div>
+                </div>
+                <div class="glass-card p-8 rounded-3xl">
+                    <h4 class="text-sm text-slate font-bold uppercase tracking-widest mb-6">Components</h4>
+                    <div class="space-y-4">
+                        <button class="w-full bg-primary text-black text-xs font-extrabold py-3 rounded-xl hover:scale-95 transition-transform">PRIMARY CTA</button>
+                        <div class="w-full bg-surface border border-white/10 rounded-xl p-3 flex items-center gap-3">
+                            <div class="w-4 h-4 rounded-full border border-primary"></div>
+                            <span class="text-xs font-medium">Selectable Option</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Screens Showcase -->
+        <section id="screens" class="mb-24 scroll-mt-24">
+            <h3 class="font-display text-3xl font-bold mb-12 flex items-center gap-4">
+                <span class="w-8 h-[2px] bg-primary"></span> Mobile Experience (14 Screens)
+            </h3>
+
+            <!-- Dynamic Bento Grid for Screens -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-16">
+                
+                <!-- 1. Onboarding -->
+                <div class="flex flex-col gap-6">
+                    <div class="mobile-frame group">
+                        <div class="mobile-screen bg-background relative flex flex-col justify-end p-6">
+                            <div class="absolute inset-0 opacity-40">
+                                <img src='https://opal.google/board/blobs/884e56bf-eb06-49f0-8a0d-1ec1cc7dff90' alt='Onboarding' class="w-full h-full object-cover grayscale brightness-50" />
+                            </div>
+                            <div class="relative z-10">
+                                <h4 class="text-2xl font-black font-display mb-2 leading-none">Transform with <span class="text-primary">AI Clarity.</span></h4>
+                                <p class="text-[10px] text-slate mb-6">Get a personalized fitness plan that adapts to your journey and your budget.</p>
+                                <div class="bg-primary text-black text-center py-3 rounded-xl font-bold mb-3">Get Started</div>
+                                <div class="text-center text-[10px] font-bold text-white uppercase tracking-widest">Log In</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="px-2">
+                        <h5 class="font-bold text-lg mb-1">01. Onboarding</h5>
+                        <p class="text-xs text-slate">Immersive entrance with high-impact hero visuals and clear value props.</p>
+                    </div>
+                </div>
+
+                <!-- 2. User Setup -->
+                <div class="flex flex-col gap-6">
+                    <div class="mobile-frame">
+                        <div class="mobile-screen bg-background p-6">
+                            <div class="flex justify-between items-center mb-8">
+                                <div class="w-6 h-6 flex items-center justify-center rounded-lg bg-zinc-800">←</div>
+                                <div class="text-[10px] font-bold text-slate">2 of 5</div>
+                            </div>
+                            <h4 class="text-lg font-bold mb-6">What's your main goal?</h4>
+                            <div class="space-y-3">
+                                <div class="p-4 rounded-2xl bg-primary border border-primary text-black flex items-center gap-4">
+                                    <div class="w-5 h-5 rounded-full border-2 border-black flex items-center justify-center"><div class="w-2 h-2 rounded-full bg-black"></div></div>
+                                    <span class="font-bold">Build Muscle</span>
+                                </div>
+                                <div class="p-4 rounded-2xl bg-surface border border-white/10 flex items-center gap-4 text-white">
+                                    <div class="w-5 h-5 rounded-full border-2 border-zinc-700"></div>
+                                    <span class="font-medium">Lose Weight</span>
+                                </div>
+                                <div class="p-4 rounded-2xl bg-surface border border-white/10 flex items-center gap-4 text-white">
+                                    <div class="w-5 h-5 rounded-full border-2 border-zinc-700"></div>
+                                    <span class="font-medium">Get Toned</span>
+                                </div>
+                            </div>
+                            <div class="mt-auto bg-zinc-800 text-white text-center py-3 rounded-xl font-bold">Next</div>
+                        </div>
+                    </div>
+                    <div class="px-2">
+                        <h5 class="font-bold text-lg mb-1">02. User Setup</h5>
+                        <p class="text-xs text-slate">Selection-based multi-step form ensuring high data accuracy.</p>
+                    </div>
+                </div>
+
+                <!-- 3. Dashboard -->
+                <div class="flex flex-col gap-6">
+                    <div class="mobile-frame">
+                        <div class="mobile-screen bg-[#0A0A0A] p-5">
+                            <div class="flex justify-between items-center mb-6">
+                                <div class="flex items-center gap-2">
+                                    <div class="w-8 h-8 rounded-full bg-zinc-700"></div>
+                                    <div class="leading-none">
+                                        <p class="text-[8px] text-slate">HELLO</p>
+                                        <p class="text-[10px] font-bold">Alex Rivera</p>
+                                    </div>
+                                </div>
+                                <div class="w-8 h-8 flex items-center justify-center rounded-full bg-zinc-800">🔔</div>
+                            </div>
+                            
+                            <div class="flex justify-center mb-6">
+                                <div class="w-40 h-40 rounded-full border-[10px] border-primary/10 flex items-center justify-center relative">
+                                    <svg class="absolute inset-0 w-full h-full -rotate-90">
+                                        <circle cx="80" cy="80" r="70" stroke="currentColor" stroke-width="10" fill="transparent" class="text-primary" stroke-dasharray="440" stroke-dashoffset="110" />
+                                    </svg>
+                                    <div class="text-center">
+                                        <p class="text-3xl font-black text-white">1,240</p>
+                                        <p class="text-[8px] text-slate font-bold uppercase tracking-widest">Kcal Left</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-3 gap-2 mb-6">
+                                <div class="bg-surface p-2 rounded-xl text-center">
+                                    <p class="text-primary text-[10px] font-black">7.2k</p>
+                                    <p class="text-[7px] text-slate">STEPS</p>
+                                </div>
+                                <div class="bg-surface p-2 rounded-xl text-center">
+                                    <p class="text-primary text-[10px] font-black">2.1L</p>
+                                    <p class="text-[7px] text-slate">WATER</p>
+                                </div>
+                                <div class="bg-surface p-2 rounded-xl text-center">
+                                    <p class="text-primary text-[10px] font-black">45m</p>
+                                    <p class="text-[7px] text-slate">ACTIVE</p>
+                                </div>
+                            </div>
+
+                            <div class="bg-secondary/20 border border-secondary/30 rounded-2xl p-4 mb-4">
+                                <p class="text-[8px] text-secondary font-bold mb-1 uppercase tracking-widest italic">Today's Session</p>
+                                <h5 class="text-xs font-bold mb-2">Upper Body Power</h5>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-[8px] text-slate">45 min • 320 kcal</span>
+                                    <div class="bg-primary text-black px-3 py-1 rounded-full text-[8px] font-black italic">START</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="px-2">
+                        <h5 class="font-bold text-lg mb-1">03. Dashboard</h5>
+                        <p class="text-xs text-slate">Central hub with glowing macro rings and contextual AI insights.</p>
+                    </div>
+                </div>
+
+                <!-- 4. Workout Plan -->
+                <div class="flex flex-col gap-6">
+                    <div class="mobile-frame">
+                        <div class="mobile-screen bg-background">
+                            <div class="p-5">
+                                <h4 class="text-lg font-bold mb-1">Upper Body Power</h4>
+                                <p class="text-[10px] text-slate mb-6 italic">Build explosive strength with AI precision.</p>
+                                
+                                <div class="space-y-4">
+                                    <!-- Exercise Item -->
+                                    <div class="flex gap-4 items-center">
+                                        <div class="w-16 h-16 rounded-xl bg-zinc-800 overflow-hidden relative border border-white/5">
+                                            <img src='https://opal.google/board/blobs/884e56bf-eb06-49f0-8a0d-1ec1cc7dff90' class="w-full h-full object-cover opacity-60" />
+                                            <div class="absolute inset-0 flex items-center justify-center">▶</div>
+                                        </div>
+                                        <div class="flex-1">
+                                            <p class="text-xs font-bold">Barbell Bench Press</p>
+                                            <p class="text-[10px] text-primary">3 Sets x 12 Reps</p>
+                                        </div>
+                                        <div class="w-4 h-4 rounded-full border border-zinc-700"></div>
+                                    </div>
+                                    <div class="flex gap-4 items-center opacity-60">
+                                        <div class="w-16 h-16 rounded-xl bg-zinc-800 overflow-hidden border border-white/5">
+                                            <img src='https://opal.google/board/blobs/884e56bf-eb06-49f0-8a0d-1ec1cc7dff90' class="w-full h-full object-cover" />
+                                        </div>
+                                        <div class="flex-1">
+                                            <p class="text-xs font-bold">Incline DB Fly</p>
+                                            <p class="text-[10px] text-slate italic">3 Sets x 15 Reps</p>
+                                        </div>
+                                        <div class="w-4 h-4 rounded-full border border-zinc-700"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mt-auto p-5 border-t border-white/5 bg-surface/50">
+                                <div class="flex justify-between items-center">
+                                    <div class="flex -space-x-2">
+                                        <div class="w-6 h-6 rounded-full border-2 border-background bg-zinc-600"></div>
+                                        <div class="w-6 h-6 rounded-full border-2 border-background bg-zinc-500"></div>
+                                        <div class="w-6 h-6 rounded-full border-2 border-background bg-zinc-400"></div>
+                                    </div>
+                                    <span class="text-[9px] text-slate font-bold uppercase">Community Log: 1.2k today</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="px-2">
+                        <h5 class="font-bold text-lg mb-1">04. Workout Plan</h5>
+                        <p class="text-xs text-slate">Instructional workout lists with media integration and set tracking.</p>
+                    </div>
+                </div>
+
+                <!-- 5. Full Plan -->
+                <div class="flex flex-col gap-6">
+                    <div class="mobile-frame">
+                        <div class="mobile-screen bg-background">
+                            <div class="p-5 flex justify-between items-center">
+                                <h4 class="text-lg font-bold">Weekly Log</h4>
+                                <div class="text-primary text-[8px] font-black uppercase italic">AI Tweak</div>
+                            </div>
+                            <div class="flex px-4 gap-2 mb-6 overflow-x-auto hide-scrollbar">
+                                <div class="min-w-[40px] text-center p-2 rounded-xl bg-primary text-black font-bold">
+                                    <p class="text-[8px]">M</p><p class="text-sm">12</p>
+                                </div>
+                                <div class="min-w-[40px] text-center p-2 rounded-xl bg-surface border border-white/5 font-bold">
+                                    <p class="text-[8px] text-slate">T</p><p class="text-sm">13</p>
+                                </div>
+                                <div class="min-w-[40px] text-center p-2 rounded-xl bg-surface border border-white/5 font-bold">
+                                    <p class="text-[8px] text-slate">W</p><p class="text-sm">14</p>
+                                </div>
+                                <div class="min-w-[40px] text-center p-2 rounded-xl bg-surface border border-white/5 font-bold">
+                                    <p class="text-[8px] text-slate">T</p><p class="text-sm">15</p>
+                                </div>
+                                <div class="min-w-[40px] text-center p-2 rounded-xl bg-surface border border-white/5 font-bold">
+                                    <p class="text-[8px] text-slate">F</p><p class="text-sm">16</p>
+                                </div>
+                            </div>
+                            <div class="px-5 space-y-3">
+                                <div class="flex justify-between items-center p-3 rounded-2xl bg-surface border-l-4 border-primary">
+                                    <div>
+                                        <p class="text-xs font-bold">Chest & Triceps</p>
+                                        <p class="text-[8px] text-slate">COMPLETED</p>
+                                    </div>
+                                    <div class="text-primary">✓</div>
+                                </div>
+                                <div class="flex justify-between items-center p-3 rounded-2xl bg-zinc-800/50">
+                                    <div>
+                                        <p class="text-xs font-bold text-slate">Leg Day Recovery</p>
+                                        <p class="text-[8px] text-slate">UPCOMING</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="px-2">
+                        <h5 class="font-bold text-lg mb-1">05. Full Plan</h5>
+                        <p class="text-xs text-slate">A weekly calendar interface used to schedule and track long-term progress.</p>
+                    </div>
+                </div>
+
+                <!-- 6. Recipe Generator -->
+                <div class="flex flex-col gap-6">
+                    <div class="mobile-frame">
+                        <div class="mobile-screen bg-background">
+                            <div class="p-5">
+                                <div class="bg-zinc-800/50 rounded-xl p-3 flex items-center gap-3 mb-6">
+                                    <span class="text-slate italic">🔍 Search low carb...</span>
+                                </div>
+                                <div class="flex gap-2 mb-6 flex-wrap">
+                                    <span class="px-3 py-1 rounded-full bg-primary/20 text-primary text-[8px] font-bold">High Protein</span>
+                                    <span class="px-3 py-1 rounded-full bg-surface text-slate text-[8px] font-bold border border-white/5">Vegan</span>
+                                    <span class="px-3 py-1 rounded-full bg-surface text-slate text-[8px] font-bold border border-white/5">Quick</span>
+                                </div>
+                                <div class="relative rounded-2xl overflow-hidden glass-card">
+                                    <img src='https://opal.google/board/blobs/b1624e37-5235-48fe-96ef-09eeea640a24' class="w-full h-32 object-cover opacity-80" />
+                                    <div class="p-4">
+                                        <div class="flex justify-between mb-2">
+                                            <span class="text-[8px] font-bold text-primary uppercase">BudgetAI Suggestion</span>
+                                            <div class="flex gap-1">
+                                                <div class="w-2 h-2 rounded-full bg-primary"></div>
+                                                <div class="w-2 h-2 rounded-full bg-secondary"></div>
+                                                <div class="w-2 h-2 rounded-full bg-accent"></div>
+                                            </div>
+                                        </div>
+                                        <p class="text-sm font-bold">Grilled Salmon Salad</p>
+                                        <p class="text-[10px] text-slate mb-4 italic leading-snug">Rich in Omega-3 for optimal muscle recovery after your leg session.</p>
+                                        <div class="grid grid-cols-3 gap-2">
+                                            <div class="text-[8px] text-center bg-zinc-900 py-1 rounded">P: 42g</div>
+                                            <div class="text-[8px] text-center bg-zinc-900 py-1 rounded">C: 12g</div>
+                                            <div class="text-[8px] text-center bg-zinc-900 py-1 rounded">F: 18g</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="absolute bottom-6 right-6 w-12 h-12 bg-primary text-black rounded-full shadow-lg shadow-primary/20 flex items-center justify-center font-black text-xl">+</div>
+                        </div>
+                    </div>
+                    <div class="px-2">
+                        <h5 class="font-bold text-lg mb-1">06. Recipe Generator</h5>
+                        <p class="text-xs text-slate">AI-driven search results with macros represented as color-coded dots.</p>
+                    </div>
+                </div>
+
+                <!-- 7. Nutrition Tracker -->
+                <div class="flex flex-col gap-6">
+                    <div class="mobile-frame">
+                        <div class="mobile-screen bg-background">
+                            <div class="p-5 flex justify-center mb-4">
+                                <div class="w-32 h-32 relative">
+                                    <div class="absolute inset-0 rounded-full border-[8px] border-zinc-800"></div>
+                                    <div class="absolute inset-0 rounded-full border-[8px] border-primary border-b-transparent border-l-transparent"></div>
+                                    <div class="absolute inset-2 rounded-full border-[8px] border-zinc-800"></div>
+                                    <div class="absolute inset-2 rounded-full border-[8px] border-secondary border-t-transparent border-r-transparent"></div>
+                                    <div class="absolute inset-0 flex items-center justify-center flex-col leading-none">
+                                        <p class="text-lg font-black italic">95%</p>
+                                        <p class="text-[7px] text-slate">PROTEIN</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="px-5 space-y-4">
+                                <div class="flex items-center gap-4">
+                                    <div class="w-10 h-10 rounded-xl bg-zinc-800 flex items-center justify-center">🍳</div>
+                                    <div class="flex-1">
+                                        <p class="text-xs font-bold">Breakfast</p>
+                                        <p class="text-[8px] text-slate italic italic leading-snug">3 Eggs, Avocado, Toast</p>
+                                    </div>
+                                    <p class="text-[10px] font-bold">540 kcal</p>
+                                </div>
+                                <div class="flex items-center gap-4">
+                                    <div class="w-10 h-10 rounded-xl bg-zinc-800 flex items-center justify-center">🥗</div>
+                                    <div class="flex-1">
+                                        <p class="text-xs font-bold">Lunch</p>
+                                        <p class="text-[8px] text-slate italic italic leading-snug">Grilled Chicken Caesar</p>
+                                    </div>
+                                    <p class="text-[10px] font-bold">420 kcal</p>
+                                </div>
+                                <div class="flex items-center gap-4 border-l-4 border-primary pl-4 py-2 bg-primary/5 rounded-r-xl">
+                                    <div class="w-10 h-10 rounded-xl bg-primary text-black flex items-center justify-center">🍎</div>
+                                    <div class="flex-1">
+                                        <p class="text-xs font-bold">Add Snack</p>
+                                        <p class="text-[8px] text-primary/80 font-bold uppercase tracking-widest italic">Suggested: Almonds</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="px-2">
+                        <h5 class="font-bold text-lg mb-1">07. Nutrition Tracker</h5>
+                        <p class="text-xs text-slate">Comprehensive macro breakdown using concentric glowing rings.</p>
+                    </div>
+                </div>
+
+                <!-- 8. AI Chat -->
+                <div class="flex flex-col gap-6">
+                    <div class="mobile-frame">
+                        <div class="mobile-screen bg-background">
+                            <div class="p-4 border-b border-white/5 flex items-center gap-3">
+                                <div class="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center border border-primary/40">
+                                    <span class="text-xs">🤖</span>
+                                </div>
+                                <div>
+                                    <p class="text-[10px] font-bold">BudgetAI Expert</p>
+                                    <p class="text-[8px] text-accent flex items-center gap-1">● Online</p>
+                                </div>
+                            </div>
+                            <div class="flex-1 p-4 space-y-4">
+                                <div class="bg-surface/50 border border-white/5 p-3 rounded-2xl rounded-tl-none mr-8">
+                                    <p class="text-[10px] leading-relaxed italic">"Great job on the deadlifts! Your volume is up 15%. Want me to adjust your protein goal?"</p>
+                                </div>
+                                <div class="bg-secondary text-white p-3 rounded-2xl rounded-tr-none ml-8">
+                                    <p class="text-[10px] leading-relaxed">Yes, let's bump it up for the muscle phase.</p>
+                                </div>
+                                <div class="bg-surface/50 border border-white/5 p-3 rounded-2xl rounded-tl-none mr-8">
+                                    <p class="text-[10px] leading-relaxed italic">"Done. Your target is now 185g. I've updated your shopping list."</p>
+                                </div>
+                            </div>
+                            <div class="p-4 bg-zinc-900">
+                                <div class="flex gap-2 overflow-x-auto hide-scrollbar mb-3">
+                                    <div class="whitespace-nowrap px-3 py-1 rounded-full border border-white/10 text-[8px] font-bold italic">Update recipe</div>
+                                    <div class="whitespace-nowrap px-3 py-1 rounded-full border border-white/10 text-[8px] font-bold italic">Check form</div>
+                                </div>
+                                <div class="bg-background rounded-full p-2 px-4 text-[10px] text-slate border border-white/5">
+                                    Ask BudgetAI...
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="px-2">
+                        <h5 class="font-bold text-lg mb-1">08. AI Chat (BudgetAI)</h5>
+                        <p class="text-xs text-slate">Advanced chat interface for real-time expert guidance and quick prompts.</p>
+                    </div>
+                </div>
+
+                <!-- 9. Progress Tracking -->
+                <div class="flex flex-col gap-6">
+                    <div class="mobile-frame">
+                        <div class="mobile-screen bg-background p-5">
+                            <h4 class="text-lg font-bold mb-6">Performance</h4>
+                            <div class="bg-surface rounded-2xl p-4 mb-6 border border-white/5">
+                                <p class="text-[10px] text-slate uppercase font-bold mb-4 italic tracking-widest">Weight Log (KG)</p>
+                                <div class="h-24 flex items-end gap-1">
+                                    <div class="flex-1 bg-zinc-800 h-[60%] rounded-t-sm"></div>
+                                    <div class="flex-1 bg-zinc-800 h-[65%] rounded-t-sm"></div>
+                                    <div class="flex-1 bg-zinc-800 h-[62%] rounded-t-sm"></div>
+                                    <div class="flex-1 bg-primary h-[58%] rounded-t-sm relative">
+                                        <div class="absolute -top-6 left-1/2 -translate-x-1/2 text-[8px] font-black italic">82.4</div>
+                                    </div>
+                                    <div class="flex-1 bg-zinc-800 h-[55%] rounded-t-sm"></div>
+                                    <div class="flex-1 bg-zinc-800 h-[52%] rounded-t-sm"></div>
+                                </div>
+                            </div>
+                            <p class="text-[10px] text-slate uppercase font-bold mb-4 italic tracking-widest">Achievements</p>
+                            <div class="grid grid-cols-3 gap-3">
+                                <div class="bg-surface border border-primary/20 aspect-square rounded-2xl flex flex-col items-center justify-center p-2">
+                                    <span class="text-xl">🔥</span>
+                                    <p class="text-[7px] font-bold text-center mt-2 leading-none">30 DAY STREAK</p>
+                                </div>
+                                <div class="bg-surface border border-white/5 aspect-square rounded-2xl flex flex-col items-center justify-center p-2">
+                                    <span class="text-xl grayscale">🏆</span>
+                                    <p class="text-[7px] font-bold text-center mt-2 text-slate leading-none">IRON MAN</p>
+                                </div>
+                                <div class="bg-surface border border-white/5 aspect-square rounded-2xl flex flex-col items-center justify-center p-2">
+                                    <span class="text-xl grayscale">⚡</span>
+                                    <p class="text-[7px] font-bold text-center mt-2 text-slate leading-none">FAST MOVER</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="px-2">
+                        <h5 class="font-bold text-lg mb-1">09. Progress Tracking</h5>
+                        <p class="text-xs text-slate">Interactive charts showing performance trends and weight logs.</p>
+                    </div>
+                </div>
+
+                <!-- 10. Community Feed -->
+                <div class="flex flex-col gap-6">
+                    <div class="mobile-frame">
+                        <div class="mobile-screen bg-background">
+                            <div class="p-5 flex justify-between items-center border-b border-white/5">
+                                <h4 class="text-lg font-bold">Fitness Circle</h4>
+                                <div class="text-primary">⊕</div>
+                            </div>
+                            <div class="p-4 space-y-6">
+                                <div class="space-y-3">
+                                    <div class="flex items-center gap-2">
+                                        <div class="w-6 h-6 rounded-full bg-zinc-700"></div>
+                                        <p class="text-[10px] font-bold italic">Marcus_Strong</p>
+                                    </div>
+                                    <div class="rounded-2xl overflow-hidden h-40 bg-zinc-800">
+                                        <img src='https://opal.google/board/blobs/363ef786-1309-4437-946b-e36a6a1497cd' class="w-full h-full object-cover" />
+                                    </div>
+                                    <div class="flex justify-between items-center px-1">
+                                        <div class="flex gap-4">
+                                            <span class="text-xs">🔥 124</span>
+                                            <span class="text-xs">💬 12</span>
+                                        </div>
+                                        <span class="text-[8px] text-slate italic">2 mins ago</span>
+                                    </div>
+                                    <p class="text-[10px] italic leading-snug">"PR alert! 140kg squat finally hit. BudgetAI recommended a carb reload last night and it worked wonders."</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="px-2">
+                        <h5 class="font-bold text-lg mb-1">10. Community Feed</h5>
+                        <p class="text-xs text-slate">Modern social feed "Fitness Circle" for sharing results and joining challenges.</p>
+                    </div>
+                </div>
+
+                <!-- 11. Product Marketplace -->
+                <div class="flex flex-col gap-6">
+                    <div class="mobile-frame">
+                        <div class="mobile-screen bg-background p-5">
+                            <h4 class="text-lg font-bold mb-6 italic underline decoration-primary decoration-4 underline-offset-4">Gear Up</h4>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="bg-surface rounded-2xl overflow-hidden border border-white/5">
+                                    <div class="h-24 bg-zinc-800 relative">
+                                        <img src='https://opal.google/board/blobs/d202b087-57e0-4c3d-9b48-324c0ea60b65' class="w-full h-full object-cover opacity-60" />
+                                        <div class="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-primary text-black text-[6px] font-black italic">TOP PICK</div>
+                                    </div>
+                                    <div class="p-3">
+                                        <p class="text-[9px] font-bold mb-1">Elite Whey Pro</p>
+                                        <p class="text-[8px] text-primary font-bold">$49.99</p>
+                                    </div>
+                                </div>
+                                <div class="bg-surface rounded-2xl overflow-hidden border border-white/5">
+                                    <div class="h-24 bg-zinc-800 relative">
+                                        <img src='https://opal.google/board/blobs/5ca12101-495f-4b22-b897-3b156dbc23d1' class="w-full h-full object-cover opacity-60" />
+                                    </div>
+                                    <div class="p-3">
+                                        <p class="text-[9px] font-bold mb-1">Compression Tee</p>
+                                        <p class="text-[8px] text-primary font-bold">$29.99</p>
+                                    </div>
+                                </div>
+                                <div class="col-span-2 bg-secondary/20 p-4 rounded-2xl border border-secondary/30 flex items-center justify-between">
+                                    <div class="flex-1">
+                                        <p class="text-xs font-bold mb-1">Bundle & Save 20%</p>
+                                        <p class="text-[8px] italic italic">AI Suggested stack for your goals</p>
+                                    </div>
+                                    <div class="w-8 h-8 rounded-full bg-secondary flex items-center justify-center">→</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="px-2">
+                        <h5 class="font-bold text-lg mb-1">11. Product Marketplace</h5>
+                        <p class="text-xs text-slate">AI-recommended supplements and fitness apparel shopping interface.</p>
+                    </div>
+                </div>
+
+                <!-- 12. Paywall -->
+                <div class="flex flex-col gap-6">
+                    <div class="mobile-frame">
+                        <div class="mobile-screen bg-background relative p-6 flex flex-col justify-center items-center text-center">
+                            <div class="w-16 h-16 bg-primary rounded-2xl rotate-12 flex items-center justify-center text-3xl mb-8 lime-glow italic">B</div>
+                            <h4 class="text-2xl font-black font-display mb-4 italic">Unlock Pure <span class="text-primary">Performance</span></h4>
+                            <ul class="text-[10px] space-y-3 mb-10 text-left w-full">
+                                <li class="flex items-center gap-3">
+                                    <span class="text-primary">✓</span> Unlimited BudgetAI Chat
+                                </li>
+                                <li class="flex items-center gap-3">
+                                    <span class="text-primary">✓</span> Pro Macro Dashboard
+                                </li>
+                                <li class="flex items-center gap-3">
+                                    <span class="text-primary">✓</span> Advanced Video Coaching
+                                </li>
+                                <li class="flex items-center gap-3">
+                                    <span class="text-primary">✓</span> Ad-Free Marketplace
+                                </li>
+                            </ul>
+                            <div class="w-full bg-primary text-black py-4 rounded-2xl font-black text-xs animate-pulse-slow mb-4 italic">7-DAY FREE TRIAL</div>
+                            <p class="text-[8px] text-slate italic">Then $9.99/mo. Cancel anytime.</p>
+                        </div>
+                    </div>
+                    <div class="px-2">
+                        <h5 class="font-bold text-lg mb-1">12. Paywall</h5>
+                        <p class="text-xs text-slate">High-conversion landing page emphasizing value and social proof.</p>
+                    </div>
+                </div>
+
+                <!-- 13. Trial Expired Screen -->
+                <div class="flex flex-col gap-6">
+                    <div class="mobile-frame">
+                        <div class="mobile-screen bg-zinc-900/50 p-6 flex flex-col justify-center items-center">
+                            <div class="w-12 h-12 rounded-full border-2 border-slate flex items-center justify-center mb-6 opacity-40">
+                                🔒
+                            </div>
+                            <h4 class="text-lg font-bold mb-2">Access Locked</h4>
+                            <p class="text-[10px] text-slate text-center mb-8">Your trial has expired. Your progress is saved, but AI features are now locked.</p>
+                            <div class="w-full bg-primary text-black py-3 rounded-xl font-bold text-xs text-center mb-3">RENEW SUBSCRIPTION</div>
+                            <div class="text-[8px] font-bold text-white uppercase tracking-widest opacity-50">Back to Dashboard</div>
+                        </div>
+                    </div>
+                    <div class="px-2">
+                        <h5 class="font-bold text-lg mb-1">13. Trial Expired Screen</h5>
+                        <p class="text-xs text-slate">Focused, desaturated UI prompting renewal while preserving data visibility.</p>
+                    </div>
+                </div>
+
+                <!-- 14. Profile -->
+                <div class="flex flex-col gap-6">
+                    <div class="mobile-frame">
+                        <div class="mobile-screen bg-background">
+                            <div class="h-32 bg-zinc-800 relative">
+                                <img src='https://opal.google/board/blobs/ded5cd98-1a6b-4026-b686-5678a09bddc8' class="w-full h-full object-cover" />
+                                <div class="absolute -bottom-8 left-6 w-20 h-20 rounded-2xl border-4 border-background bg-zinc-700"></div>
+                            </div>
+                            <div class="mt-10 px-6">
+                                <h4 class="text-lg font-bold italic">Alex Rivera</h4>
+                                <p class="text-[10px] text-primary font-bold italic mb-6">Level 12 Performance Athlete</p>
+                                
+                                <div class="grid grid-cols-3 gap-4 mb-8">
+                                    <div class="text-center">
+                                        <p class="text-sm font-bold italic">142</p>
+                                        <p class="text-[8px] text-slate font-bold uppercase tracking-widest">Sessions</p>
+                                    </div>
+                                    <div class="text-center">
+                                        <p class="text-sm font-bold italic">85k</p>
+                                        <p class="text-[8px] text-slate font-bold uppercase tracking-widest">KG Lifted</p>
+                                    </div>
+                                    <div class="text-center">
+                                        <p class="text-sm font-bold italic">24</p>
+                                        <p class="text-[8px] text-slate font-bold uppercase tracking-widest">Streak</p>
+                                    </div>
+                                </div>
+
+                                <div class="space-y-1">
+                                    <div class="flex items-center justify-between p-3 rounded-xl hover:bg-white/5 transition-colors group">
+                                        <div class="flex items-center gap-3">
+                                            <span class="text-sm">⚙️</span>
+                                            <span class="text-[10px] font-medium">Settings</span>
+                                        </div>
+                                        <span class="text-slate group-hover:text-primary">→</span>
+                                    </div>
+                                    <div class="flex items-center justify-between p-3 rounded-xl hover:bg-white/5 transition-colors group">
+                                        <div class="flex items-center gap-3">
+                                            <span class="text-sm">🛡️</span>
+                                            <span class="text-[10px] font-medium">Privacy</span>
+                                        </div>
+                                        <span class="text-slate group-hover:text-primary">→</span>
+                                    </div>
+                                    <div class="flex items-center justify-between p-3 rounded-xl hover:bg-white/5 transition-colors group">
+                                        <div class="flex items-center gap-3">
+                                            <span class="text-sm">💬</span>
+                                            <span class="text-[10px] font-medium">Help Support</span>
+                                        </div>
+                                        <span class="text-slate group-hover:text-primary">→</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="px-2">
+                        <h5 class="font-bold text-lg mb-1">14. Profile</h5>
+                        <p class="text-xs text-slate">User metrics dashboard showing achievement badges and account settings.</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Final CTA/Requirement Summary -->
+        <section class="glass-card p-12 rounded-[40px] text-center border-primary/20 bg-gradient-to-br from-surface to-background relative overflow-hidden">
+            <div class="absolute inset-0 opacity-10 bg-[radial-gradient(circle_at_center,var(--tw-gradient-stops))] from-primary to-transparent"></div>
+            <div class="relative z-10">
+                <h3 class="font-display text-4xl font-black mb-4">Ready to <span class="text-primary italic">Ship.</span></h3>
+                <p class="text-slate mb-8 max-w-xl mx-auto">This UI kit follows high-conversion mobile UX patterns and is fully responsive for modern startup deployments.</p>
+                <div class="flex flex-wrap justify-center gap-4">
+                    <button class="bg-primary text-black font-black px-10 py-4 rounded-2xl hover:scale-105 transition-transform italic">GET SOURCE FILES</button>
+                    <button class="bg-surface border border-white/10 text-white font-bold px-10 py-4 rounded-2xl hover:bg-white/5 transition-colors">VIEW API DOCS</button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Floating Navigation Bar Mockup (Simulated for Desktop) -->
+    <div class="fixed bottom-8 left-1/2 -translate-x-1/2 glass-card px-6 py-4 rounded-full border border-white/10 flex items-center gap-8 shadow-2xl z-50 md:flex hidden">
+        <div class="flex flex-col items-center gap-1 cursor-pointer group">
+            <div class="w-1.5 h-1.5 rounded-full bg-primary opacity-100"></div>
+            <span class="text-[10px] font-bold text-primary italic uppercase tracking-tighter">Dash</span>
+        </div>
+        <div class="flex flex-col items-center gap-1 cursor-pointer group">
+            <div class="w-1.5 h-1.5 rounded-full bg-white opacity-20 group-hover:bg-primary transition-colors"></div>
+            <span class="text-[10px] font-bold text-slate group-hover:text-white transition-colors italic uppercase tracking-tighter">Plan</span>
+        </div>
+        <div class="w-12 h-12 bg-primary rounded-2xl flex items-center justify-center text-black font-black text-xl hover:rotate-12 transition-transform cursor-pointer shadow-lg shadow-primary/20">
+            B
+        </div>
+        <div class="flex flex-col items-center gap-1 cursor-pointer group">
+            <div class="w-1.5 h-1.5 rounded-full bg-white opacity-20 group-hover:bg-primary transition-colors"></div>
+            <span class="text-[10px] font-bold text-slate group-hover:text-white transition-colors italic uppercase tracking-tighter">Social</span>
+        </div>
+        <div class="flex flex-col items-center gap-1 cursor-pointer group">
+            <div class="w-1.5 h-1.5 rounded-full bg-white opacity-20 group-hover:bg-primary transition-colors"></div>
+            <span class="text-[10px] font-bold text-slate group-hover:text-white transition-colors italic uppercase tracking-tighter">Shop</span>
+        </div>
+    </div>
+
+</body>
+</html>
+

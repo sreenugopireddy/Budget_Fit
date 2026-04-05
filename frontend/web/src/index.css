@@ -1,0 +1,72 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;600;700;800&display=swap');
+
+@theme {
+  --color-primary: #CCFF00;
+  --color-secondary: #4F46E5;
+  --color-background: #0A0A0A;
+  --color-surface: #1C1C1E;
+  --color-accent: #22C55E;
+  --color-danger: #FF453A;
+  --color-slate: #8E8E93;
+
+  --font-family-sans: 'Inter', sans-serif;
+  --font-family-display: 'Outfit', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--color-background);
+  color: white;
+  font-family: var(--font-family-sans);
+  antialiased: yes;
+  margin: 0;
+  min-height: 100vh;
+}
+
+.glass-card {
+  background-color: color-mix(in srgb, var(--color-surface) 70%, transparent);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.lime-glow {
+  box-shadow: 0 0 20px rgba(204, 255, 0, 0.2);
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.bg-background { background-color: var(--color-background); }
+.bg-surface { background-color: var(--color-surface); }
+.bg-primary { background-color: var(--color-primary); }
+.bg-secondary { background-color: var(--color-secondary); }
+.bg-accent { background-color: var(--color-accent); }
+.bg-danger { background-color: var(--color-danger); }
+
+.text-primary { color: var(--color-primary); }
+.text-secondary { color: var(--color-secondary); }
+.text-accent { color: var(--color-accent); }
+.text-danger { color: var(--color-danger); }
+.text-slate { color: var(--color-slate); }
+
+.border-primary { border-color: var(--color-primary); }
+.border-secondary { border-color: var(--color-secondary); }
+
+.ring-primary { --tw-ring-color: var(--color-primary); }
+.ring-secondary { --tw-ring-color: var(--color-secondary); }
+
+.font-display { font-family: var(--font-family-display); }
